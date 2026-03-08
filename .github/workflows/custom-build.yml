@@ -1,5 +1,6 @@
 # Custom Chatwoot Docker Image Build & Push to GHCR
 # This workflow builds custom Chatwoot images and pushes to GHCR
+# For Hader.ai - Custom Chatwoot fork for billing integration
 
 name: Build Custom Docker Image
 
