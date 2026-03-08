@@ -52,12 +52,15 @@ jobs:
       - name: Generate version tag
         id: version
         run: |
+          # Get the next version number from GitHub API
           if [ "${{ github.event.inputs.version_tag }}" != "" ]; then
             VERSION="${{ github.event.inputs.version_tag }}"
-          elif [ "${{ github.ref_name }}" == "master" ]; then
-            VERSION="v4.11.1-custom.$(date +%Y%m%d)"
           else
-            VERSION="develop-$(date +%Y%m%d%H%M)"
+            # Get latest tag number and increment
+            LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "v4.11.1-custom.0")
+            CURRENT_NUM=$(echo "$LATEST_TAG" | grep -oP 'custom\.\K\d+' || echo "0")
+            NEXT_NUM=$((CURRENT_NUM + 1))
+            VERSION="v4.11.1-custom.$NEXT_NUM"
           fi
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "Running version: $VERSION"
